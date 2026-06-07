@@ -1,0 +1,38 @@
+# ── Secrets (never commit) ────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/*.local.properties
+gradle.properties.local
+
+# ── Build outputs ─────────────────────────────────────────────────────────────
+**/.gradle/
+**/build/
+**/out/
+**/bin/
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+.springBeans
+.sts4-cache
+.apt_generated
+
+# ── Logs & OS ─────────────────────────────────────────────────────────────────
+*.log
+logs/
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# ── Spring Boot ───────────────────────────────────────────────────────────────
+spring-shell.log

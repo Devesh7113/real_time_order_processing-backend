@@ -1,0 +1,26 @@
+# Neon Postgres + Confluent Kafka are external — only the two Spring Boot apps run here.
+# Usage: copy .env.example → .env, fill secrets, then: docker compose up -d --build
+
+services:
+  order-api:
+    build: ./real_time_order_processing
+    container_name: order-api
+    env_file: .env
+    environment:
+      APP_INVENTORY_BASE_URL: http://inventory:9090
+    ports:
+      - "8080:8080"
+    depends_on:
+      inventory:
+        condition: service_started
+    restart: unless-stopped
+
+  inventory:
+    build: ./inventory/inventory
+    container_name: inventory
+    env_file: .env
+    environment:
+      PORT: "9090"
+    expose:
+      - "9090"
+    restart: unless-stopped
